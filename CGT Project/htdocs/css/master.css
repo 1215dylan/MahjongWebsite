@@ -195,6 +195,10 @@ footer {
     transition: transform 0.8s ease;
 }
 
+.title_Mahjong:active {
+    background-color: #d1efd8ce;
+}
+
 header li{
     margin-bottom: 10px;
 }
@@ -215,4 +219,23 @@ header li:hover {
     justify-content: center;
     align-items: center;
     margin-bottom: 20px;
+}
+
+.imporWords {
+    height: auto;
+    width: fit-content;
+    padding: 12px;
+    background-color: #7caf80;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.imporWords:active {
+    background-color: rgb(224, 102, 102);
+}
+
+.imporWords:hover {
+    transform: scale(1.1);
+    transition: transform 0.8s ease;
 }
