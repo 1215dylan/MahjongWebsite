@@ -1297,3 +1297,30 @@ button[data-suit]:hover {
   }
 }
 
+/* 首頁內容取消外圍留白 */
+.layout > .home-main {
+  padding: 0;
+}
+
+/* 圖片容器 */
+.home-main > .background-nav {
+  width: 100%;
+  margin: 0;
+}
+
+/* 圖片滿寬，取消圓角 */
+.home-main .background-image {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  border-radius: 0;
+}
+
+/* 下方文字保留左右間距 */
+.home-main > h1,
+.home-main > p,
+.home-main > section {
+  margin-left: 24px;
+  margin-right: 24px;
+}
