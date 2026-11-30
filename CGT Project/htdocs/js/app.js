@@ -428,3 +428,10 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.classList.remove("popup-open");
   });
 });
+
+
+document.querySelectorAll(".imporWords").forEach((button) => {
+  button.addEventListener("click", () => {
+    button.classList.add("is-clicked");
+  });
+});
