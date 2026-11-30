@@ -395,21 +395,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // 點擊視窗外的背景關閉
   popup.addEventListener("click", function (event) {
-    if (event.target !== popup) {
-      return;
+    // 第一層與第二層 Popup 都支援點擊外面關閉
+    [popup, detailPopup].forEach(function (dialog) {
+    if (!dialog) {
+        return;
     }
 
-    const bounds = popup.getBoundingClientRect();
+    dialog.addEventListener("click", function (event) {
+        // 點到視窗裡的圖片、文字或按鈕，不關閉
+        if (event.target !== dialog) {
+        return;
+        }
 
-    const clickedOutside =
-      event.clientX < bounds.left ||
-      event.clientX > bounds.right ||
-      event.clientY < bounds.top ||
-      event.clientY > bounds.bottom;
+        const bounds = dialog.getBoundingClientRect();
 
-    if (clickedOutside) {
-      popup.close();
-    }
+        const clickedOutside =
+        event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom;
+
+        if (clickedOutside) {
+        dialog.close();
+        }
+    });
+    });
   });
 
   // 關閉後恢復背景捲動
