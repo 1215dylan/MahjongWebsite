@@ -30,41 +30,49 @@
             <p>Learn to recognize the main types of mahjong tiles.</p>
 
             <div id = "characters" class = "tiles">
-                <h2>Characters — 萬子</h2>
-                <p>
-                    Character tiles are numbered from one to nine.
-                    Each tile displays a number and the character 萬.
-                </p>
+                <button type="button" data-suit="characters">Characters 萬子</button>
             </div>
 
             <div id = "bamboo" class = "tiles">
-                <h2>Bamboo — 條子</h2>
-                <p>
-                    Bamboo tiles are numbered from one to nine.
-                    The one bamboo tile often features a bird.
-                </p>
+                <button type="button" data-suit="bamboo">Bamboo 條子</button>
             </div>
 
             <div id = "dots" class = "tiles">
-                <h2>Dots — 筒子</h2>
-                <p>
-                    Dot tiles are numbered from one to nine.
-                    The circles on each tile show its number.
-                </p>
+                <button type="button" data-suit="dots">Dots 筒子</button>
             </div>
 
             <div id = "honors" class = "tiles">
-                <h2>Honors — 字牌</h2>
-                <p>
-                    Honor tiles include four winds and three
-                    dragons.
-                </p>
-                <p>
-                    The four winds of honor tiles: East, South,
-                    West, and North. The three
-                    dragons of honor tiles: Red, Green, and White.
-                </p>
+                <button type="button" data-suit="honors">Honors 字牌</button>
             </div>
+                <dialog id="suit-popup" aria-labelledby="popup-title">
+                <form method="dialog">
+                    <button class="close-popup" aria-label="Close introduction">
+                    x
+                    </button>
+                </form>
+
+                <h2 id="popup-title"></h2>
+                <p id="popup-description"></p>
+                <div id="popup-tiles"></div>
+                </dialog>
+                <!-- 單張麻將牌的介紹視窗 -->
+                <dialog id="tile-detail-popup" aria-labelledby="tile-detail-title">
+                <form method="dialog">
+                    <button class="tile-detail-close" aria-label="Close tile details">
+                    x
+                    </button>
+                </form>
+
+                <h2 id="tile-detail-title"></h2>
+
+                <img id="tile-detail-image" src="" alt="">
+
+                <p id="tile-detail-description"></p>
+
+                <!-- 放順子、刻子的圖片 -->
+                <div id="tile-patterns"></div>
+                </dialog>
+                <script src="../js/app.js" defer></script>
         </main>
 
         <footer>
