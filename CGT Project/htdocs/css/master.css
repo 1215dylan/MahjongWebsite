@@ -760,3 +760,267 @@ button[data-suit]:hover {
   font-size: 16px;
   line-height: 1.8;
 }
+
+/* 四張牌種卡片 */
+.tile-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* 圖片與文字共用一個按鈕 */
+.tile-category-grid .tile-category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+
+  border: 2px solid #4ea254;
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  background: #f5f3eb;
+  color: #438755;
+
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 沿用你目前橫向原圖的裁切方式 */
+.tile-category-card > img {
+  display: block;
+  align-self: center;
+
+  width: 120px;
+  height: 150px;
+
+  margin: 26px 0;
+
+  object-fit: cover;
+  object-position: center;
+
+  mix-blend-mode: multiply;
+}
+
+/* 下方綠色名稱區 */
+.tile-category-card .tile-category-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  min-height: 72px;
+  padding: 16px 10px;
+
+  background: #5fa869;
+
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* 鍵盤焦點 */
+.tile-category-grid .tile-category-card:focus-visible {
+  outline: 3px solid #a54135;
+  outline-offset: 5px;
+}
+
+/* 滑鼠移入時微微浮起 */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile-category-grid .tile-category-card {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .tile-category-grid .tile-category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgb(0 0 0 / 15%);
+  }
+}
+
+/* 手機版：每列兩張 */
+@media (max-width: 700px) {
+  .tile-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tile-category-card > img {
+    width: 96px;
+    height: 120px;
+    margin: 20px 0;
+  }
+
+  .tile-category-card .tile-category-name {
+    font-size: 16px;
+  }
+}
+
+.tile-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* 整個可點擊區域 */
+.tile-category-grid .tile-category-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  box-shadow: none;
+
+  font-family: inherit;
+  color: #111;
+
+  cursor: pointer;
+}
+
+/* 上方綠色文字按鈕的外觀 */
+.tile-category-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 84px;
+  padding: 18px 12px;
+
+  border: 2px solid #5c7a61;
+  border-radius: 14px;
+
+  background: #5fa869;
+
+  font-size: 24px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* 按鈕下方的圖片 */
+.tile-category-button > img {
+  display: block;
+
+  width: 120px;
+  height: 150px;
+
+  margin-top: 24px;
+
+  object-fit: cover;
+  object-position: center;
+
+  mix-blend-mode: multiply;
+}
+
+/* 鍵盤焦點 */
+.tile-category-button:focus-visible {
+  outline: 3px solid #a54135;
+  outline-offset: 5px;
+}
+
+/* 手機版 */
+@media (max-width: 700px) {
+  .tile-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+
+  .tile-category-label {
+    min-height: 70px;
+    font-size: 18px;
+  }
+
+  .tile-category-button > img {
+    width: 96px;
+    height: 120px;
+  }
+}
+
+/* 整組縮小、置中，並往下移 */
+.tile-category-grid {
+  width: min(92%, 960px);
+  margin: 30vh auto 60vh;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* 外層不要跟著 hover 移動或變色 */
+.tile-category-grid .tile-category-button,
+.tile-category-grid .tile-category-button:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+/* 縮小上方文字區 */
+.tile-category-button > .tile-category-label {
+  min-height: 56px;
+  padding: 10px 12px;
+
+  font-size: 18px;
+  border-radius: 10px;
+}
+
+/* 縮小下方照片 */
+.tile-category-button > img {
+    object-fit: cover;
+    width: auto;
+    height: 20vh;
+    margin-bottom: 4vh;
+    margin-top: 4vh;  
+}
+
+/* 文字區與照片各自 hover */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile-category-button > .tile-category-label {
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .tile-category-button > img {
+    transition: transform 0.2s ease;
+  }
+
+  /* 只移到文字區時 */
+  .tile-category-button > .tile-category-label:hover {
+    background-color: #4c9256;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgb(43, 102, 64);
+  }
+
+  /* 只移到照片時 */
+  .tile-category-button > img:hover {
+    transform: translateY(-4px) scale(1.08);
+  }
+}
+
+/* 手機版 */
+@media (max-width: 700px) {
+  .tile-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 40px;
+  }
+
+  .tile-category-button > .tile-category-label {
+    min-height: 52px;
+    font-size: 16px;
+  }
+}

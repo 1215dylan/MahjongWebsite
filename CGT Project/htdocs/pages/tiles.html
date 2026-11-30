@@ -29,50 +29,62 @@
             <h1>Mahjong Tiles</h1>
             <p>Learn to recognize the main types of mahjong tiles.</p>
 
-            <div id = "characters" class = "tiles">
-                <button type="button" data-suit="characters">Characters 萬子</button>
+            <div class="tile-category-grid">
+
+                <button type="button" class="tile-category-button" data-suit="characters">
+                    <img src="../images/Eight Character.png" alt="">
+                
+                    <span class="tile-category-label">Characters 萬子</span>
+                </button>
+
+                <button type="button" class="tile-category-button" data-suit="bamboo">
+                    <img src="../images/Eight Bamboo.png" alt="">
+                    <span class="tile-category-label">Bamboo 條子</span>
+
+                </button>
+
+                <button type="button" class="tile-category-button" data-suit="dots">
+                    <img src="../images/One Dot.png" alt="">
+                    <span class="tile-category-label">Dots 筒子</span>
+
+                </button>
+
+                <button type="button" class="tile-category-button" data-suit="honors">
+                    <img src="../images/East.png" alt="">
+                    <span class="tile-category-label">Honors 字牌</span>
+
+                </button>
+
             </div>
+            <dialog id="suit-popup" aria-labelledby="popup-title">
+            <form method="dialog">
+                <button class="close-popup" aria-label="Close introduction">
+                x
+                </button>
+            </form>
 
-            <div id = "bamboo" class = "tiles">
-                <button type="button" data-suit="bamboo">Bamboo 條子</button>
-            </div>
+            <h2 id="popup-title"></h2>
+            <p id="popup-description"></p>
+            <div id="popup-tiles"></div>
+            </dialog>
+            <!-- 單張麻將牌的介紹視窗 -->
+            <dialog id="tile-detail-popup" aria-labelledby="tile-detail-title">
+            <form method="dialog">
+                <button class="tile-detail-close" aria-label="Close tile details">
+                x
+                </button>
+            </form>
 
-            <div id = "dots" class = "tiles">
-                <button type="button" data-suit="dots">Dots 筒子</button>
-            </div>
+            <h2 id="tile-detail-title"></h2>
 
-            <div id = "honors" class = "tiles">
-                <button type="button" data-suit="honors">Honors 字牌</button>
-            </div>
-                <dialog id="suit-popup" aria-labelledby="popup-title">
-                <form method="dialog">
-                    <button class="close-popup" aria-label="Close introduction">
-                    x
-                    </button>
-                </form>
+            <img id="tile-detail-image" src="" alt="">
 
-                <h2 id="popup-title"></h2>
-                <p id="popup-description"></p>
-                <div id="popup-tiles"></div>
-                </dialog>
-                <!-- 單張麻將牌的介紹視窗 -->
-                <dialog id="tile-detail-popup" aria-labelledby="tile-detail-title">
-                <form method="dialog">
-                    <button class="tile-detail-close" aria-label="Close tile details">
-                    x
-                    </button>
-                </form>
+            <p id="tile-detail-description"></p>
 
-                <h2 id="tile-detail-title"></h2>
-
-                <img id="tile-detail-image" src="" alt="">
-
-                <p id="tile-detail-description"></p>
-
-                <!-- 放順子、刻子的圖片 -->
-                <div id="tile-patterns"></div>
-                </dialog>
-                <script src="../js/app.js" defer></script>
+            <!-- 放順子、刻子的圖片 -->
+            <div id="tile-patterns"></div>
+            </dialog>
+            <script src="../js/app.js" defer></script>
         </main>
 
         <footer>
