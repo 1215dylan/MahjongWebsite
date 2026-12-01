@@ -1,5 +1,6 @@
 * {
     box-sizing: border-box;
+    font-family: sans-serif;
 }
 
 body {
@@ -1122,7 +1123,8 @@ button[data-suit]:hover {
     width: fit-content;
     height: auto;
     min-height: 0;
-    padding: 10px 24px;
+    padding: 10%;
+    border-radius: 15px;
 
     font-size: 25px;
     line-height: 1.2;
