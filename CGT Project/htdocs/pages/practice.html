@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice | Mahjong</title>
+    <link href="../css/master.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="layout">
+        <header>
+            <a href="../index.html"><img src="../images/Mahjong_Title_Image.png" alt="Mahjong Title Image" class="title-image"></a>
+            <a href="../index.html" class="title_Mahjong button-33">Mahjong</a>
+
+            <nav id="main-navigation" aria-label="Main Navigation">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="tiles.html">Tiles</a></li>
+                    <li><a href="rules.html">Rules</a></li>
+                    <li><a href="winninghands.html">Winning Hands</a></li>
+                    <li><a href="culture.html">Culture</a></li>
+                    <li><a href="practice.html" aria-current="page">Practice</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="practice-main">
+            <h1>Mahjong Practice</h1>
+            <p>Test your knowledge of Taiwanese Mahjong. Each round has eight multiple-choice questions, with no time limit.</p>
+            <section id="practice-topics" aria-labelledby="topics-heading">
+                <h2 id="topics-heading">Choose a quiz</h2>
+                <div class="practice-topics">
+                    <article class="practice-topic">
+                        <h3>Tile Quiz</h3>
+                        <p>Recognize tiles and identify combinations.</p>
+                        <a class="button-33" href="practice.html?topic=tiles">Start tile quiz</a>
+                    </article>
+                    <article class="practice-topic">
+                        <h3>Rules Quiz</h3>
+                        <p>Practice turns, special moves and call priority.</p>
+                        <a class="button-33" href="practice.html?topic=rules">Start rules quiz</a>
+                    </article>
+                    <article class="practice-topic">
+                        <h3>Winning Hands Quiz</h3>
+                        <p>Recognize winning structures and ready hands.</p>
+                        <a class="button-33" href="practice.html?topic=hands">Start winning hands quiz</a>
+                    </article>
+                </div>
+            </section>
+            <noscript><p>Please enable JavaScript to take the quizzes.</p></noscript>
+            <section id="practice-round" class="practice-panel" aria-labelledby="quiz-heading" hidden>
+                <h2 id="quiz-heading" tabindex="-1"></h2>
+                <p id="quiz-progress-text"></p>
+                <progress id="quiz-progress" max="8" value="0" aria-label="Questions answered"></progress>
+                <p id="quiz-score"></p>
+                <h3 id="quiz-question" tabindex="-1"></h3>
+                <div id="quiz-illustration" class="lesson-tiles quiz-illustration" hidden></div>
+                <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+                <p id="quiz-feedback" class="quiz-feedback" tabindex="-1" aria-live="polite"></p>
+                <button type="button" id="quiz-next" class="button-33 quiz-action" hidden>Next question</button>
+                <a class="quiz-back" href="practice.html">Choose another quiz</a>
+            </section>
+            <section id="practice-result" class="practice-panel" aria-labelledby="result-heading" hidden>
+                <h2 id="result-heading" tabindex="-1">Practice complete!</h2>
+                <p id="quiz-final-score" class="winning-formula"></p>
+                <p id="quiz-result-summary"></p>
+                <button type="button" id="quiz-retry" class="button-33 quiz-action">Try again</button>
+                <a id="quiz-review" class="quiz-back" href="tiles.html">Review the lesson</a>
+                <a class="quiz-back" href="practice.html">Choose another quiz</a>
+            </section>
+            <script src="../js/quiz-data.js" defer></script>
+            <script src="../js/quiz.js" defer></script>
+        </main>
+        <footer>
+            <p>Mahjong — A Beginner's Guide</p>
+        </footer>
+    </div>
+</body>
+</html>

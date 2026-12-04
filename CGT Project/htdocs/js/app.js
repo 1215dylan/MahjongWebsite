@@ -6,33 +6,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const popup = document.querySelector("#suit-popup");
 
-  // 沒有 Popup 的頁面不執行
-  if (!popup) {
-    return;
-  }
-
     const detailPopup = document.querySelector("#tile-detail-popup");
     const detailTitle = document.querySelector("#tile-detail-title");
     const detailImage = document.querySelector("#tile-detail-image");
     const detailDescription = document.querySelector("#tile-detail-description");
+    const canShowDetail = Boolean(detailPopup && detailTitle && detailImage &&
+        detailDescription && document.querySelector("#tile-patterns"));
 
-  const popupTitle = popup.querySelector("#popup-title");
-  const popupDescription = popup.querySelector("#popup-description");
-  const popupTiles = popup.querySelector("#popup-tiles");
-  const closeButton = popup.querySelector(".close-popup");
-
-  // 英文數字，對應你的圖片檔名
-  const numbers = [
-    "One",
-    "Two",
-    "Three",
-    "Four",
-    "Five",
-    "Six",
-    "Seven",
-    "Eight",
-    "Nine"
-  ];
+  const popupTitle = popup?.querySelector("#popup-title");
+  const popupDescription = popup?.querySelector("#popup-description");
+  const popupTiles = popup?.querySelector("#popup-tiles");
 
   // 建立一到九的圖片資料
     function createNumberTiles(suitName) {
@@ -173,7 +156,7 @@ document.addEventListener("DOMContentLoaded", function () {
         title: "Honors — 字牌",
 
         description:
-            "Honors include four winds and three dragons. They can form pairs, triplets, and kongs, but cannot form numbered sequences.The four winds of honor tiles: East, South, West, and North. The three dragons of honor tiles: Red, Green, and White.",
+            "Honors include four winds and three dragons. They can form pairs, triplets, and Gongs (槓子), but cannot form numbered sequences. The four winds of honor tiles: East, South, West, and North. The three dragons of honor tiles: Red, Green, and White.",
 
         tiles: [
             {
@@ -182,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
             alt: "East Wind — 東風",
 
             description:
-                "East Wind displays the Chinese character 東. It is one of the four wind tiles. Match it with other East Winds to form a pair, triplet, or kong."
+                "East Wind displays the Chinese character 東. It is one of the four wind tiles. Match it with other East Winds to form a pair, triplet, or Gong."
             },
 
             {
@@ -209,7 +192,7 @@ document.addEventListener("DOMContentLoaded", function () {
             alt: "North Wind — 北風",
 
             description:
-                "North Wind displays the Chinese character 北. Like the other winds, it has no numbered rank. Matching North Winds can form a pair, triplet, or kong."
+                "North Wind displays the Chinese character 北. Like the other winds, it has no numbered rank. Matching North Winds can form a pair, triplet, or Gong."
             },
 
             {
@@ -259,11 +242,12 @@ document.addEventListener("DOMContentLoaded", function () {
             container.appendChild(heading);
         }
 
-        // 加入一組三張牌的圖片
+        // 加入一組牌的圖片
         function addPatternRow(group) {
             const row = document.createElement("div");
 
             row.classList.add("pattern-row");
+            if (group.length === 4) row.classList.add("pattern-row-gong");
 
             group.forEach(function (tile) {
             const image = document.createElement("img");
@@ -308,13 +292,20 @@ document.addEventListener("DOMContentLoaded", function () {
             selectedTile,
             selectedTile
         ]);
+
+        // 對子與槓子：保留原有順子、刻子的排列順序
+        addHeading("Possible Pair");
+        addPatternRow([selectedTile, selectedTile]);
+
+        addHeading("Possible Gong");
+        addPatternRow([selectedTile, selectedTile, selectedTile, selectedTile]);
     }
 
   // 開啟指定牌種的介紹
     function openSuitPopup(suit) {
         const information = suitData[suit];
 
-        if (!information) {
+        if (!information || !popup || !popupTitle || !popupDescription || !popupTiles) {
         return;
         }
 
@@ -328,11 +319,11 @@ document.addEventListener("DOMContentLoaded", function () {
         // 加入目前牌種的每張圖片
         information.tiles.forEach(function (tile) {
             // 每張牌都變成可以點擊的按鈕
-            const card = document.createElement("button");
+            const card = document.createElement(canShowDetail ? "button" : "div");
 
-            card.type = "button";
+            if (canShowDetail) card.type = "button";
             card.classList.add("tile-card");
-            card.setAttribute("aria-label", `Read about ${tile.alt}`);
+            if (canShowDetail) card.setAttribute("aria-label", `Read about ${tile.alt}`);
 
             // 圖片
             const image = document.createElement("img");
@@ -350,29 +341,32 @@ document.addEventListener("DOMContentLoaded", function () {
             card.append(image, name);
 
             // 點擊後開啟單張牌的介紹
-            card.addEventListener("click", function () {
+            if (canShowDetail) card.addEventListener("click", function () {
                 detailTitle.textContent = tile.alt;
 
                 detailImage.src = tile.src;
                 detailImage.alt = tile.alt;
+                detailImage.hidden = false;
 
                 detailDescription.textContent = tile.description || "";
 
                 showTilePatterns(suit, tile);
 
-                detailPopup.showModal();
+                if (!detailPopup.open) {
+                    detailPopup.showModal();
+                    detailPopup.scrollTop = 0;
+                }
             });
 
             popupTiles.appendChild(card);
         });
 
         // 每次開啟都從視窗頂部開始
-        popup.scrollTop = 0;
-
         // 顯示視窗
         if (!popup.open) {
         popup.showModal();
         }
+        popup.scrollTop = 0;
 
         // 暫停背景頁面捲動
         document.body.classList.add("popup-open");
@@ -385,53 +379,30 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // 點擊 × 關閉
-  if (closeButton) {
-    closeButton.addEventListener("click", function (event) {
-      event.preventDefault();
-      popup.close();
-    });
-  }
-
-  // 點擊視窗外的背景關閉
-  popup.addEventListener("click", function (event) {
-    // 第一層與第二層 Popup 都支援點擊外面關閉
-    [popup, detailPopup].forEach(function (dialog) {
-    if (!dialog) {
-        return;
-    }
-
+  // 原生 <form method="dialog"> 處理關閉按鈕；Esc 由瀏覽器處理。
+  // 每個 dialog 只註冊一次背景點擊監聽器。
+  [popup, detailPopup].forEach(function (dialog) {
+    if (!dialog) return;
     dialog.addEventListener("click", function (event) {
-        // 點到視窗裡的圖片、文字或按鈕，不關閉
-        if (event.target !== dialog) {
-        return;
-        }
+      if (event.target !== dialog) return;
 
-        const bounds = dialog.getBoundingClientRect();
-
-        const clickedOutside =
+      const bounds = dialog.getBoundingClientRect();
+      const clickedOutside =
         event.clientX < bounds.left ||
         event.clientX > bounds.right ||
         event.clientY < bounds.top ||
         event.clientY > bounds.bottom;
 
-        if (clickedOutside) {
-        dialog.close();
-        }
+      if (clickedOutside) dialog.close();
     });
+
+    dialog.addEventListener("close", function () {
+      // 第一層關閉時，若第二層仍開啟也一併關閉。
+      if (dialog === popup && !popup.open && detailPopup?.open) {
+        detailPopup.close();
+      }
+      // 只在兩個視窗都關閉後恢復背景捲動。
+      document.body.classList.toggle("popup-open", Boolean(popup?.open || detailPopup?.open));
     });
-  });
-
-  // 關閉後恢復背景捲動
-  // 包含按 ×、點擊背景，以及按 Esc
-  popup.addEventListener("close", function () {
-    document.body.classList.remove("popup-open");
-  });
-});
-
-
-document.querySelectorAll(".imporWords").forEach((button) => {
-  button.addEventListener("click", () => {
-    button.classList.add("is-clicked");
   });
 });

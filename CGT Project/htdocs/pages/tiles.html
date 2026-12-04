@@ -21,6 +21,7 @@
                     <li><a href="rules.html">Rules</a></li>
                     <li><a href="winninghands.html">Winning Hands</a></li>
                     <li><a href="culture.html">Culture</a></li>
+                    <li><a href="practice.html">Practice</a></li>
                 </ul>
             </nav>
         </header>
@@ -56,9 +57,13 @@
                 </button>
 
             </div>
+            <section id="bonus-tiles">
+                <h2>Bonus Tiles (花牌)</h2>
+                <p>A standard Taiwanese Mahjong set includes eight bonus tiles: four Flowers and four Seasons. When you receive a bonus tile, reveal it beside your hand and draw a replacement from the designated back of the wall. Repeat if the replacement is another bonus tile. Bonus tiles do not count toward your regular playing hand, but they may contribute to your Tai (台), depending on the table's scoring rules.</p>
+            </section>
             <dialog id="suit-popup" aria-labelledby="popup-title">
             <form method="dialog">
-                <button class="close-popup" aria-label="Close introduction">
+                <button type="submit" class="close-popup" aria-label="Close introduction">
                 x
                 </button>
             </form>
@@ -70,14 +75,14 @@
             <!-- 單張麻將牌的介紹視窗 -->
             <dialog id="tile-detail-popup" aria-labelledby="tile-detail-title">
             <form method="dialog">
-                <button class="tile-detail-close" aria-label="Close tile details">
+                <button type="submit" class="tile-detail-close" aria-label="Close tile details">
                 x
                 </button>
             </form>
 
             <h2 id="tile-detail-title"></h2>
 
-            <img id="tile-detail-image" src="" alt="">
+            <img id="tile-detail-image" src="../images/One Dot.png" alt="" hidden>
 
             <p id="tile-detail-description"></p>
 
@@ -85,6 +90,10 @@
             <div id="tile-patterns"></div>
             </dialog>
             <script src="../js/app.js" defer></script>
+            <section class="practice-invite">
+                <h2>Practice what you learned</h2>
+                <a class="button-33" href="practice.html?topic=tiles">Quiz Me — tiles</a>
+            </section>
         </main>
 
         <footer>

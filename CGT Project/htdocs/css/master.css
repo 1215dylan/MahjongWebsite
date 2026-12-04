@@ -1,3 +1,4 @@
+/* ===== Global settings ===== */
 * {
     box-sizing: border-box;
     font-family: sans-serif;
@@ -10,6 +11,7 @@ body {
     color: #222;
 }
 
+/* ===== Main layout and sidebar ===== */
 .layout {
     display: grid;
     grid-template-columns: 230px minmax(0, 1fr);
@@ -120,6 +122,7 @@ footer {
     }
 }
 
+/* ===== Shared buttons and navigation accents ===== */
 .button{
     /* width: 300px; */
     /* padding: .25vh .5vh; */
@@ -130,7 +133,7 @@ footer {
 
     text-align: center;
     /* font-size: 150%; */
-    /* /* font-size:clamp(1.25rem, 1rem + 2vw, 2rem); */
+    /* font-size:clamp(1.25rem, 1rem + 2vw, 2rem); */
     font-size: 20px;
     /* font-size-adjust: auto; */
     color: rgb(255, 255, 255);
@@ -163,7 +166,7 @@ footer {
     border-radius: 5px;
     width: 50px;
     display: flex;
-    height: minmax(0, 1fr);
+    height: auto;
     margin-bottom: 20px;
     justify-items: center;
 }
@@ -206,6 +209,7 @@ header li:hover {
     transition: transform 0.3s ease;
 }
 
+/* ===== Homepage image and important-word highlights ===== */
 .background-image {
     display: block;
     width: min(100%, 1000px);
@@ -219,47 +223,18 @@ header li:hover {
     align-items: center;
     margin-bottom: 20px;
 }
-.imporWords {
-  display: inline-block;
-  width: fit-content;
-  padding: 7px 20px;
-
-  background-color: #c2fbd7;
-  color: green;
-  border: 0;
-  border-radius: 100px;
-
-  font-size: 16px;
+/* Static emphasis: no button styling or interaction. */
+.winning-formula {
+  margin: 20px 0;
+  padding: 0 0 10px;
+  border-bottom: 3px solid #4ea254;
+  color: #1c3b1f;
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  line-height: 1.4;
   text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-
-  box-shadow:
-    rgba(44, 187, 99, .2) 0 -25px 18px -14px inset,
-    rgba(44, 187, 99, .15) 0 2px 4px,
-    rgba(44, 187, 99, .15) 0 8px 16px;
-
-  transition: background-color 250ms,
-              transform 250ms,
-              box-shadow 250ms;
 }
 
-.imporWords:hover {
-  transform: scale(1.1);
-}
-
-/* 按下時，以及點過之後 */
-.imporWords:active,
-.imporWords.is-clicked {
-  background-color: rgb(224, 102, 102);
-  color: white;
-
-  box-shadow:
-    rgba(180, 50, 50, .2) 0 -25px 18px -14px inset,
-    rgba(180, 50, 50, .15) 0 8px 16px;
-}
-
-/* Popup 開啟時，暫停背景頁面捲動 */
+/* ===== Tile dialogs and scroll lock ===== */
 body.popup-open {
   overflow: hidden;
 }
@@ -350,33 +325,13 @@ body.popup-open {
 
 /* 所有牌圖的排列 */
 #popup-tiles {
-  display: grid;
-
-  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-
-  gap: 20px;
-
   margin: 0;
   padding: 16px 0;
 }
 
 /* 每張牌的圖片 */
 #popup-tiles .tile-image {
-  display: block;
-
-  width: 100%;
-  height: 160px;
-
   min-width: 0;
-
-  /* 保持圖片比例，完整顯示 */
-  object-fit: contain;
-}
-
-/* 牌種按鈕 */
-button[data-suit] {
-  min-height: 44px;
-  cursor: pointer;
 }
 
 /* 鍵盤操作時的可見焦點 */
@@ -400,20 +355,6 @@ button[data-suit]:focus-visible,
   #popup-description {
     font-size: 1rem;
   }
-
-  #popup-tiles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  #popup-tiles .tile-image {
-    height: fit-content;
-    width: auto;
-  }
-}
-
-#popup-tiles .tile-image {
-  mix-blend-mode:  color-multiply;
 }
 
 #popup-tiles {
@@ -532,6 +473,10 @@ button[data-suit]:focus-visible,
 }
 
 /* 放大的牌圖：對應你目前的橫向原圖 */
+#tile-detail-image[hidden] {
+  display: none;
+}
+
 #tile-detail-image {
   display: block;
 
@@ -549,9 +494,6 @@ button[data-suit]:focus-visible,
 /* 介紹文字 */
 #tile-detail-description {
   margin: 0;
-
-  font-size: 16px;
-  line-height: 1.8;
 }
 
 /* Tiles 頁的牌種按鈕 */
@@ -620,24 +562,12 @@ button[data-suit]:hover {
 /* Mac 風格的紅色圓點 */
 #suit-popup .close-popup::before,
 #tile-detail-popup .tile-detail-close::before {
-  content: "";
-
   position: absolute;
-
-  width: 14px;
-  height: 14px;
-
-  border: 1px solid #e0443e;
-  border-radius: 50%;
-
-  background: #ff5f57;
 }
 
 /* 圓點中央的 × */
 #suit-popup .close-popup::after,
 #tile-detail-popup .tile-detail-close::after {
-  content: "x";
-
   position: relative;
 
   font-family: Arial, sans-serif;
@@ -741,7 +671,7 @@ button[data-suit]:hover {
   line-height: 1.8;
 }
 
-/* 順子與刻子的小標題 */
+/* ===== Tile combination examples ===== */
 #tile-patterns h3 {
   margin: 24px 0 12px;
 
@@ -749,7 +679,7 @@ button[data-suit]:hover {
   line-height: 1.4;
 }
 
-/* 每組三張牌 */
+/* 每組牌的排列 */
 #tile-patterns .pattern-row {
   display: flex;
   justify-content: center;
@@ -780,14 +710,7 @@ button[data-suit]:hover {
   line-height: 1.8;
 }
 
-/* 四張牌種卡片 */
-.tile-category-grid {
-  display: grid;
-  height: 20vh;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
+/* ===== Tile category layout and responsive overrides ===== */
 /* 圖片與文字共用一個按鈕 */
 .tile-category-grid .tile-category-card {
   display: flex;
@@ -866,11 +789,6 @@ button[data-suit]:hover {
 
 /* 手機版：每列兩張 */
 @media (max-width: 700px) {
-  .tile-category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4vh;
-  }
-
   .tile-category-card > img {
     width: 96px;
     height: 120px;
@@ -882,28 +800,8 @@ button[data-suit]:hover {
   }
 }
 
-.tile-category-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
 /* 整個可點擊區域 */
 .tile-category-grid .tile-category-button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  width: 100%;
-  min-width: 0;
-
-  margin: 0;
-  padding: 0;
-
-  border: none;
-  background: transparent;
-  box-shadow: none;
-
   font-family: inherit;
   color: #111;
 
@@ -935,12 +833,6 @@ button[data-suit]:hover {
 .tile-category-button > img {
   display: block;
 
-  width: 5vh;
-  height: 10vh;
-
-  margin-top: 24px;
-
-  object-fit: cover;
   object-position: center;
 
   mix-blend-mode: multiply;
@@ -954,11 +846,6 @@ button[data-suit]:hover {
 
 /* 手機版 */
 @media (max-width: 700px) {
-  .tile-category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 12px;
-  }
-
   .tile-category-label {
     min-height: 70px;
     font-size: 18px;
@@ -968,16 +855,6 @@ button[data-suit]:hover {
     width: 96px;
     height: 120px;
   }
-}
-
-/* 整組縮小、置中，並往下移 */
-.tile-category-grid {
-  width: min(92%, 960px);
-  margin: 30vh auto 60vh;
-
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
 }
 
 /* 外層不要跟著 hover 移動或變色 */
@@ -991,10 +868,6 @@ button[data-suit]:hover {
 /* 縮小上方文字區 */
 .tile-category-button > .tile-category-label {
   min-height: 56px;
-  padding: 10px 12px;
-
-  font-size: 18px;
-  border-radius: 10px;
 }
 
 /* 縮小下方照片 */
@@ -1019,13 +892,6 @@ button[data-suit]:hover {
     transition: transform 0.2s ease;
   }
 
-  /* 只移到文字區時 */
-  .tile-category-button > .tile-category-label:hover {
-    background-color: #4c9256;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgb(43, 102, 64);
-  }
-
   /* 只移到照片時 */
   .tile-category-button > img:hover {
     transform: translateY(-4px) scale(1.08);
@@ -1034,18 +900,13 @@ button[data-suit]:hover {
 
 /* 手機版 */
 @media (max-width: 700px) {
-  .tile-category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 40px;
-  }
-
   .tile-category-button > .tile-category-label {
     min-height: 52px;
     font-size: 16px;
   }
 }
 
-/* CSS */
+/* ===== Shared pill buttons and tile layout refinements ===== */
 .button-33 {
   background-color: #c2fbd7;
   border-radius: 100px;
@@ -1118,7 +979,6 @@ button[data-suit]:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-        
 
     width: fit-content;
     height: auto;
@@ -1129,89 +989,6 @@ button[data-suit]:hover {
     font-size: 25px;
     line-height: 1.2;
     text-decoration: none;
-}
-
-.tile-category-grid .tile-category-button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20vh;
-  height: auto;
-}
-
-/* 圖片在上 */
-.tile-category-grid .tile-category-button > img {
-  order: 0;
-  position: static;
-  width: 40vh;
-  height: 50vh;
-  margin: 0;
-  object-fit: contain;
-}
-
-/* 文字按鈕在下 */
-.tile-category-grid .tile-category-button > .tile-category-label {
-  order: 1;
-  position: static;
-  margin: 0;
-}
-
-.tile-category-grid {
-  height: auto;
-  width: min(92%, 960px);
-  margin: 40px auto 80px;
-
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px 24px;
-  align-items: start;
-}
-
-.tile-category-grid .tile-category-button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-
-  height: auto;
-  min-height: 0;
-  gap: 24px;
-}
-
-/* 圖片在上 */
-.tile-category-grid .tile-category-button > img {
-  order: 0;
-  position: static;
-
-  width: 100%;
-  max-width: 140px;
-  height: 180px;
-  margin: 0;
-
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-/* 文字按鈕在下，保留淡綠色外觀 */
-.tile-category-grid .tile-category-button > .tile-category-label {
-  order: 1;
-  position: static;
-
-  width: 100%;
-  height: auto;
-  min-height: 52px;
-  margin: 0;
-  padding: 10px 16px;
-
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
-/* 小螢幕每排兩組 */
-@media (max-width: 700px) {
-  .tile-category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* 牌種排列 */
@@ -1299,7 +1076,7 @@ button[data-suit]:hover {
   }
 }
 
-/* 首頁內容取消外圍留白 */
+/* ===== Homepage full-width banner ===== */
 .layout > .home-main {
   padding: 0;
 }
@@ -1325,4 +1102,113 @@ button[data-suit]:hover {
 .home-main > section {
   margin-left: 24px;
   margin-right: 24px;
+}
+
+/* ===== Phase 2: illustrated rules and winning-hand examples ===== */
+.lesson-example {
+  margin: 16px 0 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f5f3eb;
+  color: #193d32;
+}
+
+.lesson-example figcaption {
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+.lesson-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: flex-start;
+}
+
+.lesson-group {
+  max-width: 100%;
+}
+
+.lesson-group > span {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.lesson-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lesson-tiles img {
+  display: block;
+  width: 56px;
+  height: 70px;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 600px) {
+  .lesson-example { padding: 12px; }
+  .lesson-tiles img { width: 44px; height: 55px; }
+}
+
+/* Keep all four tiles visible in the Gong row on narrow phones. */
+@media (max-width: 380px) {
+  #tile-patterns .pattern-row-gong img {
+    width: 42px;
+    height: 53px;
+  }
+}
+
+/* ===== Phase 3A: practice quizzes ===== */
+.practice-invite { margin-top: 32px; }
+.practice-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+.practice-topic, .practice-panel {
+  background: #f5f3eb;
+  color: #193d32;
+  border-radius: 8px;
+  padding: 20px;
+}
+.practice-topic h3, .practice-panel h2 { margin-top: 0; }
+.practice-main [hidden] { display: none !important; }
+.practice-panel { max-width: 760px; }
+#quiz-progress { display: block; width: 100%; height: 12px; accent-color: #438755; }
+#quiz-progress-text, #quiz-score { margin: 8px 0; }
+.quiz-illustration { justify-content: center; padding: 16px 0; }
+.quiz-illustration img { width: 72px; height: 90px; max-width: 100%; }
+.quiz-options { display: grid; gap: 10px; }
+.quiz-option {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 1px solid #b7c2ad;
+  border-radius: 8px;
+  background: #fff;
+  color: #193d32;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.quiz-option:not(:disabled):hover { background: #e1f3e5; }
+.quiz-option:disabled { cursor: default; opacity: 1; }
+.quiz-correct { background: #e1f3e5; color: #193d32; border-color: #438755; }
+.quiz-incorrect { background: #f9e1e1; color: #762c2c; border-color: #b65b5b; }
+.quiz-feedback:not(:empty) { padding: 12px; border-radius: 8px; }
+.quiz-action { min-height: 44px; line-height: 1.4; }
+.quiz-back { display: block; width: fit-content; margin-top: 16px; color: #1c3b1f; }
+.practice-main button:focus-visible, .practice-main [tabindex="-1"]:focus-visible {
+  outline: 3px solid #a54135;
+  outline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .practice-topic, .practice-panel { padding: 12px; }
+  .quiz-illustration img { width: 44px; height: 55px; }
 }
