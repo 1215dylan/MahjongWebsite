@@ -278,7 +278,8 @@ body.popup-open {
 }
 
 /* 右上角的 × */
-#suit-popup .close-popup {
+#suit-popup .close-popup,
+#wall-popup .wall-popup-close {
   display: grid;
   place-items: center;
 
@@ -302,7 +303,8 @@ body.popup-open {
 }
 
 /* 滑鼠移到關閉按鈕上 */
-#suit-popup .close-popup:hover {
+#suit-popup .close-popup:hover, 
+#wall-popup .wall-popup-close:hover {
   background-color: #193d32;
   color: #ffffff;
 }
@@ -336,7 +338,8 @@ body.popup-open {
 
 /* 鍵盤操作時的可見焦點 */
 button[data-suit]:focus-visible,
-#suit-popup .close-popup:focus-visible {
+#suit-popup .close-popup:focus-visible, 
+#wall-popup .wall-popup-close:focus-visible {
   outline: 3px solid #a54135;
   outline-offset: 5px;
 }
@@ -532,119 +535,85 @@ button[data-suit]:hover {
   justify-content: flex-start;
 }
 
-/* 保留較大的點擊範圍 */
+/* Shared Mac-style close buttons */
 #suit-popup .close-popup,
-#tile-detail-popup .tile-detail-close {
+#tile-detail-popup .tile-detail-close,
+#wall-popup .wall-popup-close {
   position: relative;
-
   display: grid;
   place-items: center;
-
   width: 44px;
   height: 44px;
   min-width: 44px;
   min-height: 44px;
-
   margin: 0;
   padding: 0;
-
   border: none;
   border-radius: 50%;
   background: transparent;
-
-  /* 隱藏原本的 Close 文字 */
+  box-shadow: none;
   font-size: 0;
   color: transparent;
-
   cursor: pointer;
 }
 
-/* Mac 風格的紅色圓點 */
 #suit-popup .close-popup::before,
-#tile-detail-popup .tile-detail-close::before {
-  position: absolute;
-}
-
-/* 圓點中央的 × */
 #suit-popup .close-popup::after,
-#tile-detail-popup .tile-detail-close::after {
-  position: relative;
-
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-  font-weight: bold;
-  line-height: 1;
-
-  color: #7d1b12;
-  opacity: 0;
+#tile-detail-popup .tile-detail-close::before,
+#tile-detail-popup .tile-detail-close::after,
+#wall-popup .wall-popup-close::before,
+#wall-popup .wall-popup-close::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  pointer-events: none;
 }
 
-/* 覆蓋之前的滑鼠移入背景色 */
+#suit-popup .close-popup::before,
+#tile-detail-popup .tile-detail-close::before,
+#wall-popup .wall-popup-close::before {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #e0443e;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+#suit-popup .close-popup::after,
+#tile-detail-popup .tile-detail-close::after,
+#wall-popup .wall-popup-close::after {
+  width: 7px;
+  height: 7px;
+  opacity: 0;
+  background:
+    linear-gradient(45deg, transparent 42%, #7d1b12 42%, #7d1b12 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, #7d1b12 42%, #7d1b12 58%, transparent 58%);
+}
+
 #suit-popup .close-popup:hover,
-#tile-detail-popup .tile-detail-close:hover {
+#tile-detail-popup .tile-detail-close:hover,
+#wall-popup .wall-popup-close:hover {
   background: transparent;
   color: transparent;
 }
 
-/* 滑鼠移入或鍵盤選到時，顯示 × */
 #suit-popup .close-popup:hover::after,
 #suit-popup .close-popup:focus-visible::after,
 #tile-detail-popup .tile-detail-close:hover::after,
-#tile-detail-popup .tile-detail-close:focus-visible::after {
+#tile-detail-popup .tile-detail-close:focus-visible::after,
+#wall-popup .wall-popup-close:hover::after,
+#wall-popup .wall-popup-close:focus-visible::after {
   opacity: 1;
 }
 
-/* 紅點與叉叉都精確置中 */
-#suit-popup .close-popup::before,
-#suit-popup .close-popup::after,
-#tile-detail-popup .tile-detail-close::before,
-#tile-detail-popup .tile-detail-close::after {
-  position: absolute;
-
-  left: 50%;
-  top: 50%;
-
-  transform: translate(-50%, -50%);
-  box-sizing: border-box;
-}
-
-/* 紅色圓點 */
-#suit-popup .close-popup::before,
-#tile-detail-popup .tile-detail-close::before {
-  content: "";
-
-  width: 14px;
-  height: 14px;
-
-  border: 1px solid #e0443e;
-  border-radius: 50%;
-
-  background: #ff5f57;
-}
-
-/* 用兩條斜線畫出叉叉 */
-#suit-popup .close-popup::after,
-#tile-detail-popup .tile-detail-close::after {
-  content: "";
-
-  width: 7px;
-  height: 7px;
-
-  background:
-    linear-gradient(
-      45deg,
-      transparent 42%,
-      #7d1b12 42%,
-      #7d1b12 58%,
-      transparent 58%
-    ),
-    linear-gradient(
-      -45deg,
-      transparent 42%,
-      #7d1b12 42%,
-      #7d1b12 58%,
-      transparent 58%
-    );
+#suit-popup .close-popup:focus-visible,
+#tile-detail-popup .tile-detail-close:focus-visible,
+#wall-popup .wall-popup-close:focus-visible {
+  outline: 3px solid #a54135;
+  outline-offset: 5px;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -1484,4 +1453,373 @@ button[data-suit]:hover {
     float: none;
     margin: 0 0 16px;
   }
+}
+
+.feedback-title {
+  margin-left: 24px;
+}
+
+.history-intro {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 20px;
+}
+
+.history-intro p {
+  width: auto;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+.history-photo {
+  float: left;
+  width: 250px;
+  max-width: 100%;
+  margin: 0 24px 16px 0;
+}
+
+.history-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.clear-float {
+  clear: both;
+}
+
+@media (max-width: 600px) {
+  .history-photo {
+    float: none;
+    margin: 0 0 16px;
+  }
+}
+
+.history-table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  text-align: left;
+}
+
+table {
+  width: 100%;
+  border: none;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+table th,
+table td {
+  border: none;
+  padding: 15px 20px;
+  text-align: left;
+  background-color: rgb(193, 212, 190);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+table tr {
+  border: none;
+}
+
+/* 每一列左右兩端的圓角 */
+table tr > :first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+table tr > :last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+/* 滑鼠移到整列時變綠色 */
+table tr:hover > th,
+table tr:hover > td {
+  background-color: #316835;
+  color: white;
+}
+
+#history-table-header {
+  background-color: #0a390e;
+  color: white;
+  font-weight: bold;
+}
+
+/* 內容固定淺綠色 */
+table td {
+  background-color: #bfd3bc;
+  color: #222;
+}
+
+/* 表頭固定深綠色 */
+#history-table-header,
+#history-table-header > th {
+  background-color: #0a390e;
+  color: white;
+  font-weight: bold;
+}
+
+/* 無框線 */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: none;
+}
+
+table tr,
+table th,
+table td {
+  border: none;
+}
+
+/* 每列左右圓角 */
+table tr > :first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+table tr > :last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+/* 內容固定淺綠色 */
+table td {
+  background-color: #bfd3bc;
+  color: #222;
+}
+
+/* 表頭固定深綠色 */
+#history-table-header,
+#history-table-header > th {
+  background-color: #053909;
+  color: white;
+  font-weight: bold;
+}
+
+/* 無框線 */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: none;
+}
+
+table tr,
+table th,
+table td {
+  border: none;
+}
+
+/* 每列左右圓角 */
+table tr > :first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+table tr > :last-child {
+  border-radius: 0 10px 10px 0;
+}
+.photo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.photo-row img {
+  width: 45%;
+  height: auto;
+  display: block;
+}
+
+.figure-caption {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+/* 移除原本的列表符號 */
+.photo-list li {
+  list-style: none;
+}
+
+.photo-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* 在文字左邊加入三角形 */
+.photo-caption::before {
+  content: "▲";
+  font-size: 18px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+/* 看起來像超連結的按鈕 */
+.text-popup {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+
+  font: inherit;
+  color: #287a43;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-popup:hover {
+  color: #0a390e;
+}
+
+.text-popup:focus-visible {
+  outline: 2px solid #287a43;
+  outline-offset: 3px;
+}
+
+/* 介紹視窗 */
+#wall-popup {
+  box-sizing: border-box;
+  width: 90%;
+  max-width: 550px;
+  max-height: 85vh;
+  overflow-y: auto;
+  margin: auto;
+  padding: 30px;
+
+  border: none;
+  border-radius: 10px;
+  background: white;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* 視窗後方的遮罩 */
+#wall-popup::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+
+/* Popup 視窗 */
+#wall-popup {
+  box-sizing: border-box;
+  width: 92%;
+  max-width: 1000px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  margin: auto;
+  padding: 30px 40px;
+  border: none;
+  border-radius: 20px;
+
+  background-color: #f5f3e9;
+  color: #193e32;
+  text-align: left;
+  line-height: 1.7;
+}
+
+/* 背景遮罩 */
+#wall-popup::backdrop {
+  background-color: rgb(0 0 0 / 60%);
+}
+
+/* 標題 */
+#wall-popup h2 {
+  margin: 20px 0;
+  color: #193e32;
+  font-size: clamp(26px, 4vw, 40px);
+}
+
+/* 介紹文字 */
+#wall-popup p {
+  color: #193e32;
+  font-size: 18px;
+}
+
+/* 圖片完整顯示，避免超出 popup */
+#wall-popup .popup-image {
+  display: block;
+  float: none;
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin: 25px auto;
+
+  border-radius: 10px;
+}
+
+/* 手機版 */
+@media (max-width: 600px) {
+  #wall-popup {
+    padding: 20px;
+  }
+
+  #wall-popup p {
+    font-size: 16px;
+  }
+}
+
+/* 花牌：圖片在上、文字按鈕在下 */
+#bonus-tiles .tile-category-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  min-height: 0;
+  margin: 30px 0;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+/* 花牌圖片 */
+#bonus-tiles .tile-category-button > img {
+  display: block;
+  position: static;
+  float: none;
+
+  width: auto;
+  height: 180px;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+
+/* 下方綠色長按鈕 */
+#bonus-tiles .tile-category-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: auto;
+  min-height: 60px;
+  padding: 12px 20px;
+  border-radius: 100px;
+
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+/* 外層保持不動，沿用圖片與文字各自的 hover */
+#bonus-tiles .tile-category-button:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
 }

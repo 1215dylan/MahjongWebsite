@@ -1,104 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tiles | Mahjong</title>
-    <link href="../css/master.css" rel="stylesheet">
-</head>
+    <link href="../css/master.css" rel="stylesheet" />
+  </head>
 
-<body>
+  <body>
     <div class="layout">
-        <header>
-            <a href="../index.html"><img src="../images/Mahjong_Title_Image.png" alt="Mahjong Title Image" class="title-image"></a>
-            <a href="../index.html" class="title_Mahjong button-33">Mahjong</a>
+      <header>
+        <a href="../index.html"
+          ><img
+            src="../images/Mahjong_Title_Image.png"
+            alt="Mahjong Title Image"
+            class="title-image"
+        /></a>
+        <a href="../index.html" class="title_Mahjong button-33">Mahjong</a>
 
-            <nav id="main-navigation" aria-label="Main Navigation">
-                <ul>
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="history.html">History</a></li>
-                    <li><a href="tiles.html" aria-current="page">Tiles</a></li>
-                    <li><a href="rules.html">Rules</a></li>
-                    <li><a href="winninghands.html">Winning Hands</a></li>
-                    <li><a href="culture.html">Culture</a></li>
-                    <li><a href="practice.html">Practice</a></li>
-                </ul>
-            </nav>
-        </header>
+        <nav id="main-navigation" aria-label="Main Navigation">
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="tiles.html" aria-current="page">Tiles</a></li>
+            <li><a href="rules.html">Rules</a></li>
+            <li><a href="winninghands.html">Winning Hands</a></li>
+            <li><a href="culture.html">Culture</a></li>
+            <li><a href="practice.html">Practice</a></li>
+          </ul>
+        </nav>
+      </header>
 
-        <main>
-            <h1>Mahjong Tiles</h1>
-            <p>Learn to recognize the main types of mahjong tiles.</p>
+      <main>
+        <h1>Mahjong Tiles</h1>
+        <p>Learn to recognize the main types of mahjong tiles.</p>
 
-            <div class="tile-category-grid">
+        <div class="tile-category-grid">
+          <button
+            type="button"
+            class="tile-category-button"
+            data-suit="characters"
+          >
+            <img src="../images/Eight Character.png" alt="" />
 
-                <button type="button" class="tile-category-button" data-suit="characters">
-                    <img src="../images/Eight Character.png" alt="">
-                
-                    <span class="tile-category-label">Characters 萬子</span>
-                </button>
+            <span class="tile-category-label">Characters 萬子</span>
+          </button>
 
-                <button type="button" class="tile-category-button" data-suit="bamboo">
-                    <img src="../images/Eight Bamboo.png" alt="">
-                    <span class="tile-category-label">Bamboo 條子</span>
+          <button type="button" class="tile-category-button" data-suit="bamboo">
+            <img src="../images/Eight Bamboo.png" alt="" />
+            <span class="tile-category-label">Bamboo 條子</span>
+          </button>
 
-                </button>
+          <button type="button" class="tile-category-button" data-suit="dots">
+            <img src="../images/One Dot.png" alt="" />
+            <span class="tile-category-label">Dots 筒子</span>
+          </button>
 
-                <button type="button" class="tile-category-button" data-suit="dots">
-                    <img src="../images/One Dot.png" alt="">
-                    <span class="tile-category-label">Dots 筒子</span>
+          <button type="button" class="tile-category-button" data-suit="honors">
+            <img src="../images/East.png" alt="" />
+            <span class="tile-category-label">Honors 字牌</span>
+          </button>
+        </div>
+        <section id="bonus-tiles">
+          <h2>Bonus Tiles (花牌)</h2>
+          <p>
+            A standard Taiwanese Mahjong set includes eight bonus tiles: four
+            Flowers and four Seasons. When you receive a bonus tile, reveal it
+            beside your hand and draw a replacement from the designated back of
+            the wall. Repeat if the replacement is another bonus tile. Bonus
+            tiles do not count toward your regular playing hand, but they may
+            contribute to your Tai (台), depending on the table's scoring rules.
+          </p>
+          <button type="button" class="tile-category-button" data-suit="bonus">
+            <img src="../images/Spring.png" alt="" />
+            <span class="tile-category-label">Bonus Tiles 花牌</span>
+          </button>
+          <p>Learn about how to deal with bonus tiles in the beginning.</p>
+          <a href="rules.html#wall-popup" class="button-33">
+            Learn About Wall Opening
+          </a>
+        </section>
+        <dialog id="suit-popup" aria-labelledby="popup-title">
+          <form method="dialog">
+            <button
+              type="submit"
+              class="close-popup"
+              aria-label="Close introduction"
+            >
+              x
+            </button>
+          </form>
 
-                </button>
+          <h2 id="popup-title"></h2>
+          <p id="popup-description"></p>
+          <div id="popup-tiles"></div>
+        </dialog>
+        <!-- 單張麻將牌的介紹視窗 -->
+        <dialog id="tile-detail-popup" aria-labelledby="tile-detail-title">
+          <form method="dialog">
+            <button
+              type="submit"
+              class="tile-detail-close"
+              aria-label="Close tile details"
+            >
+              x
+            </button>
+          </form>
 
-                <button type="button" class="tile-category-button" data-suit="honors">
-                    <img src="../images/East.png" alt="">
-                    <span class="tile-category-label">Honors 字牌</span>
+          <h2 id="tile-detail-title"></h2>
 
-                </button>
+          <img
+            id="tile-detail-image"
+            src="../images/One Dot.png"
+            alt=""
+            hidden
+          />
 
-            </div>
-            <section id="bonus-tiles">
-                <h2>Bonus Tiles (花牌)</h2>
-                <p>A standard Taiwanese Mahjong set includes eight bonus tiles: four Flowers and four Seasons. When you receive a bonus tile, reveal it beside your hand and draw a replacement from the designated back of the wall. Repeat if the replacement is another bonus tile. Bonus tiles do not count toward your regular playing hand, but they may contribute to your Tai (台), depending on the table's scoring rules.</p>
-            </section>
-            <dialog id="suit-popup" aria-labelledby="popup-title">
-            <form method="dialog">
-                <button type="submit" class="close-popup" aria-label="Close introduction">
-                x
-                </button>
-            </form>
+          <p id="tile-detail-description"></p>
 
-            <h2 id="popup-title"></h2>
-            <p id="popup-description"></p>
-            <div id="popup-tiles"></div>
-            </dialog>
-            <!-- 單張麻將牌的介紹視窗 -->
-            <dialog id="tile-detail-popup" aria-labelledby="tile-detail-title">
-            <form method="dialog">
-                <button type="submit" class="tile-detail-close" aria-label="Close tile details">
-                x
-                </button>
-            </form>
+          <!-- 放順子、刻子的圖片 -->
+          <div id="tile-patterns"></div>
+        </dialog>
+        <script src="../js/app.js" defer></script>
+        <section class="practice-invite">
+          <h2>Practice what you learned</h2>
+          <a class="button-33" href="practice.html?topic=tiles"
+            >Quiz Me — tiles</a
+          >
+        </section>
+      </main>
 
-            <h2 id="tile-detail-title"></h2>
-
-            <img id="tile-detail-image" src="../images/One Dot.png" alt="" hidden>
-
-            <p id="tile-detail-description"></p>
-
-            <!-- 放順子、刻子的圖片 -->
-            <div id="tile-patterns"></div>
-            </dialog>
-            <script src="../js/app.js" defer></script>
-            <section class="practice-invite">
-                <h2>Practice what you learned</h2>
-                <a class="button-33" href="practice.html?topic=tiles">Quiz Me — tiles</a>
-            </section>
-        </main>
-
-        <footer>
-            <p>Mahjong — A Beginner's Guide</p>
-        </footer>
+      <footer>
+        <p>Mahjong — A Beginner's Guide</p>
+      </footer>
     </div>
-</body>
+  </body>
 </html>
