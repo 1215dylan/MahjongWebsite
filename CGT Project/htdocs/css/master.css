@@ -1273,6 +1273,7 @@ button[data-suit]:hover {
   flex-direction: column;
   gap: 10px;
 
+  cursor:pointer;
   font-size: 16px;
   width: 90%;
   max-width: 500px;
@@ -1822,4 +1823,48 @@ table tr > :last-child {
   background: transparent;
   box-shadow: none;
   transform: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+
+    background: #286b39;
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 28px;
+    box-shadow: 0 3px 8px #0003;
+    transition: transform 1s;
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px);
+}
+
+.back-to-top:focus-visible {
+    outline: 3px solid #d99b16;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .back-to-top {
+        transition: none;
+    }
 }
