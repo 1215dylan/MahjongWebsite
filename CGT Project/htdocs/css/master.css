@@ -1852,6 +1852,7 @@ html {
 
 .back-to-top:hover {
     transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(13, 58, 6, 0.55);
 }
 
 .back-to-top:focus-visible {
@@ -1868,3 +1869,114 @@ html {
         transition: none;
     }
 }
+
+.card-scene {
+  width: 200px;
+  perspective: 800px;
+}
+
+.tilt-card {
+  --mx: 50%;
+  --my: 50%;
+  --angle: 120deg;
+  --light: 0;
+
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+.card-base {
+  display: block;
+  width: 100%;
+  user-select: none;
+
+  filter: drop-shadow(0 5px 8px rgb(0 0 0 / 35%));
+}
+
+.card-effects {
+  
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  /* 把光效放在牌面前方 */
+  transform: translateZ(2px);
+
+  background: linear-gradient(
+    var(--angle, 135deg),
+    rgba(255, 70, 120, 0.45),
+    rgba(255, 220, 70, 0.45),
+    rgba(70, 255, 160, 0.45),
+    rgba(70, 170, 255, 0.45),
+    rgba(180, 90, 255, 0.45)
+  );
+
+  background-size: 250% 250%;
+  background-position: var(--mx, 50%) var(--my, 50%);
+
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+}
+
+/* 滑鼠移上去才顯示 */
+.card-scene:hover .card-effects {
+  opacity: .35;
+}
+
+.card-shine,
+.card-rainbow {
+  position: absolute;
+  inset: 0;
+}
+
+/* 跟著滑鼠移動的白色反光 */
+.card-shine {
+  background: radial-gradient(
+    circle at var(--mx) var(--my),
+    rgb(255 255 255 / 75%) 0%,
+    rgb(255 255 255 / 20%) 25%,
+    transparent 60%
+  );
+
+  mix-blend-mode: screen;
+  opacity: 0.65;
+}
+
+/* 彩虹閃卡光澤 */
+.card-rainbow {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    var(--angle),
+    #ff5588,
+    #ffdd55,
+    #55ffaa,
+    #55bbff,
+    #bb77ff,
+    #ff5588
+  );
+
+  background-size: 250% 250%;
+  background-position: var(--mx) var(--my);
+
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+
+/* 獨立前景：讓中字浮在牌面前方 */
+.card-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  transform: translateZ(22px);
+  pointer-events: none;
+  user-select: none;
+}
+

@@ -6,6 +6,7 @@
     <title>Mahjong</title>
     <link rel="icon" type="image/png" href="images/Mahjong_Icon.png">
     <link href="css/master.css" rel="stylesheet">
+    <script src="js/tilt.js" defer></script>
 </head>
 
 <body id="top">
@@ -59,6 +60,24 @@
                     <li><a href="pages/practice.html" class="button-33">Practice with quizzes</a></li>
                 </ul>
             </section>
+            <div class="card-scene">
+                <div class="tilt-card">
+                    <img
+                    class="card-base"
+                    src="images/index-tile.png"
+                    alt="紅中麻將牌"
+                    draggable="false"
+                    >
+
+                    <div class="card-effects" aria-hidden="true">
+                    <div class="card-rainbow"></div>
+                    <div class="card-shine"></div>
+                    </div>
+                </div>
+            </div>
+
+
+
             <h2 class="feedback-title">Feedback</h2>            
             <section id = "form">
                 <form class="feedback-form" action="feedback.php" method="post">
@@ -100,5 +119,6 @@
         </footer>
     </div>
     <a href="#top" class="back-to-top" aria-label="back to top">↑</a>
+    
 </body>
 </html>
