@@ -1980,3 +1980,43 @@ html {
   user-select: none;
 }
 
+/* Rules 頁的兩張示意圖 */
+.photo-row img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.photo-row > li {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 手機改成上下排列，圖片比較清楚 */
+@media (max-width: 600px) {
+  .photo-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* 寬表格在自己的區域內左右捲動 */
+.table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* 四張牌在窄手機上縮小，保持同一排 */
+@media (max-width: 480px) {
+  #tile-patterns .pattern-row {
+    gap: 6px;
+    padding: 8px 0;
+  }
+
+  #tile-patterns .pattern-row img {
+    width: min(42px, calc((100% - 18px) / 4));
+    height: auto;
+  }
+}
