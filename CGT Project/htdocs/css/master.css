@@ -2020,3 +2020,53 @@ html {
     height: auto;
   }
 }
+
+.site-footer {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 32px;
+
+  margin-top: 60px;
+  padding: 40px 48px 20px;
+
+  background-color: #1e3d26;
+  color: #edf5ed;
+  border-top: 5px solid #5aa563;
+}
+
+.site-footer h2 {
+  margin: 0 0 8px;
+  color: #c1f7d5;
+  font-size: 1.8rem;
+}
+
+.site-footer h3 {
+  margin: 0 0 12px;
+  color: #c1f7d5;
+  font-size: 1.1rem;
+}
+
+.site-footer p {
+  margin: 8px 0;
+  line-height: 1.7;
+}
+
+.site-footer .footer-bottom {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  color: #c4d5c7;
+  font-size: 0.85rem;
+}
+
+/* 手機改成上下排列 */
+@media (max-width: 768px) {
+  .site-footer {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    padding: 32px 24px 20px;
+    gap: 24px;
+  }
+}
