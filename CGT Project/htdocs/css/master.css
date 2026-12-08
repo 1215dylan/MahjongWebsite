@@ -1878,7 +1878,7 @@ html {
 .tilt-card {
   --mx: 50%;
   --my: 50%;
-  --angle: 120deg;
+  --angle: 150deg;
   --light: 0;
 
   position: relative;
@@ -1938,7 +1938,7 @@ html {
     circle at var(--mx) var(--my),
     rgb(255 255 255 / 75%) 0%,
     rgb(255 255 255 / 20%) 25%,
-    transparent 60%
+    transparent 50%
   );
 
   mix-blend-mode: screen;
@@ -2074,4 +2074,12 @@ html {
 .no-select {
   -webkit-user-select: none;
   user-select: none;
+}
+
+.card-scene,
+.card-scene * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: default;
 }
