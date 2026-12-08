@@ -2070,3 +2070,8 @@ html {
     gap: 24px;
   }
 }
+
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
