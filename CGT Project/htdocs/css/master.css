@@ -1831,7 +1831,7 @@ html {
 
 .back-to-top {
     position: fixed;
-    right: 25px;
+    left: 25px;
     bottom: 25px;
     z-index: 1000;
 
