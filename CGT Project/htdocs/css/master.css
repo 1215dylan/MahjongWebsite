@@ -1831,9 +1831,9 @@ html {
 
 .back-to-top {
     position: fixed;
-    left: 25px;
+    left: auto;
+    right: 92px;
     bottom: 25px;
-    z-index: 1000;
 
     display: flex;
     align-items: center;
@@ -2082,4 +2082,10 @@ html {
   user-select: none;
   -webkit-user-drag: none;
   cursor: default;
+}
+
+/* 首頁沒有 chatbox，箭頭直接靠右 */
+.home-page .back-to-top {
+  left: auto;
+  right: 25px;
 }
