@@ -2089,3 +2089,14 @@ html {
   left: auto;
   right: 25px;
 }
+
+/* 有 chatbox 的頁面：箭頭在它左邊 */
+.back-to-top {
+  left: auto;
+  right: 92px;
+}
+
+/* 沒有 chatbox 的頁面：箭頭靠右 */
+body:not(:has(chat-bubble-snippet)) .back-to-top {
+  right: 25px;
+}
