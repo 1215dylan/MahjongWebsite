@@ -209,7 +209,7 @@ header li:hover {
   transition: transform 0.3s ease;
 }
 
-/* ===== Homepage image and important-word highlights ===== */
+/* Homepage image and important-word highlights */
 .background-image {
   display: block;
   width: min(100%, 1000px);
@@ -239,7 +239,6 @@ body.popup-open {
   overflow: hidden;
 }
 
-/* 彈出視窗 */
 #suit-popup {
   width: min(92vw, 760px);
 
@@ -263,12 +262,10 @@ body.popup-open {
   box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
 }
 
-/* 後方半透明遮罩 */
 #suit-popup::backdrop {
   background-color: rgb(0 0 0 / 60%);
 }
 
-/* 關閉按鈕的容器 */
 #suit-popup form {
   display: flex;
   justify-content: flex-end;
@@ -277,7 +274,6 @@ body.popup-open {
   padding: 0;
 }
 
-/* 右上角的 × */
 #suit-popup .close-popup,
 #wall-popup .wall-popup-close {
   display: grid;
@@ -302,14 +298,12 @@ body.popup-open {
   cursor: pointer;
 }
 
-/* 滑鼠移到關閉按鈕上 */
 #suit-popup .close-popup:hover, 
 #wall-popup .wall-popup-close:hover {
   background-color: #193d32;
   color: #ffffff;
 }
 
-/* 牌種標題 */
 #popup-title {
   margin: 16px 0;
 
@@ -317,7 +311,6 @@ body.popup-open {
   line-height: 1.3;
 }
 
-/* 牌種介紹 */
 #popup-description {
   margin: 0 0 24px;
 
@@ -325,18 +318,15 @@ body.popup-open {
   line-height: 1.8;
 }
 
-/* 所有牌圖的排列 */
 #popup-tiles {
   margin: 0;
   padding: 16px 0;
 }
 
-/* 每張牌的圖片 */
 #popup-tiles .tile-image {
   min-width: 0;
 }
 
-/* 鍵盤操作時的可見焦點 */
 button[data-suit]:focus-visible,
 #suit-popup .close-popup:focus-visible, 
 #wall-popup .wall-popup-close:focus-visible {
@@ -344,7 +334,6 @@ button[data-suit]:focus-visible,
   outline-offset: 5px;
 }
 
-/* 手機版 */
 @media (max-width: 600px) {
   #suit-popup {
     width: 92vw;
@@ -379,7 +368,6 @@ button[data-suit]:focus-visible,
   mix-blend-mode: multiply;
 }
 
-/* 可點擊的牌 */
 #popup-tiles .tile-card {
   display: flex;
   flex-direction: column;
@@ -399,7 +387,6 @@ button[data-suit]:focus-visible,
   cursor: pointer;
 }
 
-/* 圖片下方的名稱 */
 #popup-tiles .tile-name {
   display: block;
 
@@ -408,14 +395,12 @@ button[data-suit]:focus-visible,
   text-align: center;
 }
 
-/* 鍵盤焦點 */
 #popup-tiles .tile-card:focus-visible,
 .tile-detail-close:focus-visible {
   outline: 3px solid #a54135;
   outline-offset: 5px;
 }
 
-/* 單張牌的介紹視窗 */
 #tile-detail-popup {
   width: min(90vw, 420px);
 
@@ -437,12 +422,10 @@ button[data-suit]:focus-visible,
   font-family: inherit;
 }
 
-/* 第二個視窗後面的遮罩 */
 #tile-detail-popup::backdrop {
   background: rgb(0 0 0 / 35%);
 }
 
-/* 關閉按鈕的位置 */
 #tile-detail-popup form {
   display: flex;
   justify-content: flex-end;
@@ -450,7 +433,6 @@ button[data-suit]:focus-visible,
   margin: 0;
 }
 
-/* 關閉按鈕 */
 .tile-detail-close {
   width: 44px;
   height: 44px;
@@ -467,7 +449,6 @@ button[data-suit]:focus-visible,
   cursor: pointer;
 }
 
-/* 介紹標題 */
 #tile-detail-title {
   margin: 16px 0;
 
@@ -475,7 +456,6 @@ button[data-suit]:focus-visible,
   line-height: 1.4;
 }
 
-/* 放大的牌圖：對應你目前的橫向原圖 */
 #tile-detail-image[hidden] {
   display: none;
 }
@@ -494,12 +474,10 @@ button[data-suit]:focus-visible,
   mix-blend-mode: multiply;
 }
 
-/* 介紹文字 */
 #tile-detail-description {
   margin: 0;
 }
 
-/* Tiles 頁的牌種按鈕 */
 button[data-suit] {
   display: inline-flex;
   align-items: center;
@@ -524,12 +502,10 @@ button[data-suit] {
   transition: transform 0.2s ease;
 }
 
-/* 滑鼠移上去時稍微放大 */
 button[data-suit]:hover {
   transform: scale(1.05);
 }
 
-/* 關閉按鈕放在左上方 */
 #suit-popup > form,
 #tile-detail-popup > form {
   justify-content: flex-start;
@@ -617,12 +593,10 @@ button[data-suit]:hover {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  /* 牌圖的動畫過渡 */
   #popup-tiles .tile-image {
     transition: transform 0.2s ease;
   }
 
-  /* 滑鼠移到某張牌，或用鍵盤選到它 */
   #popup-tiles .tile-image:hover,
   #popup-tiles .tile-card:hover .tile-image,
   #popup-tiles .tile-card:focus-visible .tile-image {
@@ -648,7 +622,6 @@ button[data-suit]:hover {
   line-height: 1.4;
 }
 
-/* 每組牌的排列 */
 #tile-patterns .pattern-row {
   display: flex;
   justify-content: center;
@@ -659,7 +632,6 @@ button[data-suit]:hover {
   padding: 12px;
 }
 
-/* 組合中的牌圖，沿用目前的裁切方式 */
 #tile-patterns .pattern-row img {
   display: block;
   flex-shrink: 0;
@@ -673,14 +645,11 @@ button[data-suit]:hover {
   mix-blend-mode: multiply;
 }
 
-/* 字牌沒有順子的說明 */
 #tile-patterns p {
   font-size: 16px;
   line-height: 1.8;
 }
 
-/* ===== Tile category layout and responsive overrides ===== */
-/* 圖片與文字共用一個按鈕 */
 .tile-category-grid .tile-category-card {
   display: flex;
   flex-direction: column;
@@ -702,7 +671,6 @@ button[data-suit]:hover {
   cursor: pointer;
 }
 
-/* 沿用你目前橫向原圖的裁切方式 */
 .tile-category-card > img {
   display: block;
   align-self: center;
@@ -718,7 +686,6 @@ button[data-suit]:hover {
   mix-blend-mode: multiply;
 }
 
-/* 下方綠色名稱區 */
 .tile-category-card .tile-category-name {
   display: flex;
   align-items: center;
@@ -736,13 +703,11 @@ button[data-suit]:hover {
   text-align: center;
 }
 
-/* 鍵盤焦點 */
 .tile-category-grid .tile-category-card:focus-visible {
   outline: 3px solid #a54135;
   outline-offset: 5px;
 }
 
-/* 滑鼠移入時微微浮起 */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .tile-category-grid .tile-category-card {
     transition:
@@ -756,7 +721,6 @@ button[data-suit]:hover {
   }
 }
 
-/* 手機版：每列兩張 */
 @media (max-width: 700px) {
   .tile-category-card > img {
     width: 96px;
@@ -769,7 +733,6 @@ button[data-suit]:hover {
   }
 }
 
-/* 整個可點擊區域 */
 .tile-category-grid .tile-category-button {
   font-family: inherit;
   color: #111;
