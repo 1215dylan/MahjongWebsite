@@ -1,4 +1,3 @@
-/* ===== Global settings ===== */
 * {
   box-sizing: border-box;
   font-family: sans-serif;
@@ -11,7 +10,6 @@ body {
   color: #222;
 }
 
-/* ===== Main layout and sidebar ===== */
 .layout {
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
@@ -122,20 +120,13 @@ footer {
   }
 }
 
-/* ===== Shared buttons and navigation accents ===== */
 .button {
-  /* width: 300px; */
-  /* padding: .25vh .5vh; */
   padding: 4px 8px;
-  /* height: .50vh; */
   height: 50px;
   margin: 13px;
 
   text-align: center;
-  /* font-size: 150%; */
-  /* font-size:clamp(1.25rem, 1rem + 2vw, 2rem); */
   font-size: 20px;
-  /* font-size-adjust: auto; */
   color: rgb(255, 255, 255);
   text-decoration: none;
   background-color: #247d51;
@@ -209,7 +200,6 @@ header li:hover {
   transition: transform 0.3s ease;
 }
 
-/* ===== Homepage image and important-word highlights ===== */
 .background-image {
   display: block;
   width: min(100%, 1000px);
@@ -223,7 +213,6 @@ header li:hover {
   align-items: center;
   margin-bottom: 20px;
 }
-/* Static emphasis: no button styling or interaction. */
 .winning-formula {
   margin: 20px 0;
   padding: 0 0 10px;
@@ -234,12 +223,10 @@ header li:hover {
   text-align: center;
 }
 
-/* ===== Tile dialogs and scroll lock ===== */
 body.popup-open {
   overflow: hidden;
 }
 
-/* 彈出視窗 */
 #suit-popup {
   width: min(92vw, 760px);
 
@@ -263,12 +250,10 @@ body.popup-open {
   box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
 }
 
-/* 後方半透明遮罩 */
 #suit-popup::backdrop {
   background-color: rgb(0 0 0 / 60%);
 }
 
-/* 關閉按鈕的容器 */
 #suit-popup form {
   display: flex;
   justify-content: flex-end;
@@ -277,7 +262,6 @@ body.popup-open {
   padding: 0;
 }
 
-/* 右上角的 × */
 #suit-popup .close-popup,
 #wall-popup .wall-popup-close {
   display: grid;
@@ -302,14 +286,12 @@ body.popup-open {
   cursor: pointer;
 }
 
-/* 滑鼠移到關閉按鈕上 */
-#suit-popup .close-popup:hover, 
+#suit-popup .close-popup:hover,
 #wall-popup .wall-popup-close:hover {
   background-color: #193d32;
   color: #ffffff;
 }
 
-/* 牌種標題 */
 #popup-title {
   margin: 16px 0;
 
@@ -317,7 +299,6 @@ body.popup-open {
   line-height: 1.3;
 }
 
-/* 牌種介紹 */
 #popup-description {
   margin: 0 0 24px;
 
@@ -325,26 +306,22 @@ body.popup-open {
   line-height: 1.8;
 }
 
-/* 所有牌圖的排列 */
 #popup-tiles {
   margin: 0;
   padding: 16px 0;
 }
 
-/* 每張牌的圖片 */
 #popup-tiles .tile-image {
   min-width: 0;
 }
 
-/* 鍵盤操作時的可見焦點 */
 button[data-suit]:focus-visible,
-#suit-popup .close-popup:focus-visible, 
+#suit-popup .close-popup:focus-visible,
 #wall-popup .wall-popup-close:focus-visible {
   outline: 3px solid #a54135;
   outline-offset: 5px;
 }
 
-/* 手機版 */
 @media (max-width: 600px) {
   #suit-popup {
     width: 92vw;
@@ -379,7 +356,6 @@ button[data-suit]:focus-visible,
   mix-blend-mode: multiply;
 }
 
-/* 可點擊的牌 */
 #popup-tiles .tile-card {
   display: flex;
   flex-direction: column;
@@ -399,7 +375,6 @@ button[data-suit]:focus-visible,
   cursor: pointer;
 }
 
-/* 圖片下方的名稱 */
 #popup-tiles .tile-name {
   display: block;
 
@@ -408,14 +383,12 @@ button[data-suit]:focus-visible,
   text-align: center;
 }
 
-/* 鍵盤焦點 */
 #popup-tiles .tile-card:focus-visible,
 .tile-detail-close:focus-visible {
   outline: 3px solid #a54135;
   outline-offset: 5px;
 }
 
-/* 單張牌的介紹視窗 */
 #tile-detail-popup {
   width: min(90vw, 420px);
 
@@ -437,12 +410,10 @@ button[data-suit]:focus-visible,
   font-family: inherit;
 }
 
-/* 第二個視窗後面的遮罩 */
 #tile-detail-popup::backdrop {
   background: rgb(0 0 0 / 35%);
 }
 
-/* 關閉按鈕的位置 */
 #tile-detail-popup form {
   display: flex;
   justify-content: flex-end;
@@ -450,7 +421,6 @@ button[data-suit]:focus-visible,
   margin: 0;
 }
 
-/* 關閉按鈕 */
 .tile-detail-close {
   width: 44px;
   height: 44px;
@@ -467,7 +437,6 @@ button[data-suit]:focus-visible,
   cursor: pointer;
 }
 
-/* 介紹標題 */
 #tile-detail-title {
   margin: 16px 0;
 
@@ -475,7 +444,6 @@ button[data-suit]:focus-visible,
   line-height: 1.4;
 }
 
-/* 放大的牌圖：對應你目前的橫向原圖 */
 #tile-detail-image[hidden] {
   display: none;
 }
@@ -494,12 +462,10 @@ button[data-suit]:focus-visible,
   mix-blend-mode: multiply;
 }
 
-/* 介紹文字 */
 #tile-detail-description {
   margin: 0;
 }
 
-/* Tiles 頁的牌種按鈕 */
 button[data-suit] {
   display: inline-flex;
   align-items: center;
@@ -524,18 +490,15 @@ button[data-suit] {
   transition: transform 0.2s ease;
 }
 
-/* 滑鼠移上去時稍微放大 */
 button[data-suit]:hover {
   transform: scale(1.05);
 }
 
-/* 關閉按鈕放在左上方 */
 #suit-popup > form,
 #tile-detail-popup > form {
   justify-content: flex-start;
 }
 
-/* Shared Mac-style close buttons */
 #suit-popup .close-popup,
 #tile-detail-popup .tile-detail-close,
 #wall-popup .wall-popup-close {
@@ -617,12 +580,10 @@ button[data-suit]:hover {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  /* 牌圖的動畫過渡 */
   #popup-tiles .tile-image {
     transition: transform 0.2s ease;
   }
 
-  /* 滑鼠移到某張牌，或用鍵盤選到它 */
   #popup-tiles .tile-image:hover,
   #popup-tiles .tile-card:hover .tile-image,
   #popup-tiles .tile-card:focus-visible .tile-image {
@@ -640,7 +601,6 @@ button[data-suit]:hover {
   line-height: 1.8;
 }
 
-/* ===== Tile combination examples ===== */
 #tile-patterns h3 {
   margin: 24px 0 12px;
 
@@ -648,7 +608,6 @@ button[data-suit]:hover {
   line-height: 1.4;
 }
 
-/* 每組牌的排列 */
 #tile-patterns .pattern-row {
   display: flex;
   justify-content: center;
@@ -659,7 +618,6 @@ button[data-suit]:hover {
   padding: 12px;
 }
 
-/* 組合中的牌圖，沿用目前的裁切方式 */
 #tile-patterns .pattern-row img {
   display: block;
   flex-shrink: 0;
@@ -673,103 +631,11 @@ button[data-suit]:hover {
   mix-blend-mode: multiply;
 }
 
-/* 字牌沒有順子的說明 */
 #tile-patterns p {
   font-size: 16px;
   line-height: 1.8;
 }
 
-/* ===== Tile category layout and responsive overrides ===== */
-/* 圖片與文字共用一個按鈕 */
-.tile-category-grid .tile-category-card {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-
-  min-width: 1vh;
-  margin: 0;
-  padding: 0;
-
-  border: 2px solid #4ea254;
-  border-radius: 16px;
-
-  overflow: hidden;
-
-  background: #f5f3eb;
-  color: #438755;
-
-  font-family: inherit;
-  cursor: pointer;
-}
-
-/* 沿用你目前橫向原圖的裁切方式 */
-.tile-category-card > img {
-  display: block;
-  align-self: center;
-
-  width: 120px;
-  height: 150px;
-
-  margin: 26px 0;
-
-  object-fit: cover;
-  object-position: center;
-
-  mix-blend-mode: multiply;
-}
-
-/* 下方綠色名稱區 */
-.tile-category-card .tile-category-name {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  box-sizing: border-box;
-  min-height: 72px;
-  padding: 16px 10px;
-
-  background: #5fa869;
-
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
-  text-align: center;
-}
-
-/* 鍵盤焦點 */
-.tile-category-grid .tile-category-card:focus-visible {
-  outline: 3px solid #a54135;
-  outline-offset: 5px;
-}
-
-/* 滑鼠移入時微微浮起 */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tile-category-grid .tile-category-card {
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-  }
-
-  .tile-category-grid .tile-category-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgb(0 0 0 / 15%);
-  }
-}
-
-/* 手機版：每列兩張 */
-@media (max-width: 700px) {
-  .tile-category-card > img {
-    width: 96px;
-    height: 120px;
-    margin: 20px 0;
-  }
-
-  .tile-category-card .tile-category-name {
-    font-size: 16px;
-  }
-}
-
-/* 整個可點擊區域 */
 .tile-category-grid .tile-category-button {
   font-family: inherit;
   color: #111;
@@ -777,7 +643,6 @@ button[data-suit]:hover {
   cursor: pointer;
 }
 
-/* 上方綠色文字按鈕的外觀 */
 .tile-category-label {
   display: flex;
   align-items: center;
@@ -798,7 +663,6 @@ button[data-suit]:hover {
   text-align: center;
 }
 
-/* 按鈕下方的圖片 */
 .tile-category-button > img {
   display: block;
 
@@ -807,13 +671,11 @@ button[data-suit]:hover {
   mix-blend-mode: multiply;
 }
 
-/* 鍵盤焦點 */
 .tile-category-button:focus-visible {
   outline: 3px solid #a54135;
   outline-offset: 5px;
 }
 
-/* 手機版 */
 @media (max-width: 700px) {
   .tile-category-label {
     min-height: 70px;
@@ -826,7 +688,6 @@ button[data-suit]:hover {
   }
 }
 
-/* 外層不要跟著 hover 移動或變色 */
 .tile-category-grid .tile-category-button,
 .tile-category-grid .tile-category-button:hover {
   background: transparent;
@@ -834,12 +695,10 @@ button[data-suit]:hover {
   transform: none;
 }
 
-/* 縮小上方文字區 */
 .tile-category-button > .tile-category-label {
   min-height: 56px;
 }
 
-/* 縮小下方照片 */
 .tile-category-button > img {
   object-fit: cover;
   width: auto;
@@ -848,7 +707,6 @@ button[data-suit]:hover {
   margin-top: 4vh;
 }
 
-/* 文字區與照片各自 hover */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .tile-category-button > .tile-category-label {
     transition:
@@ -861,13 +719,11 @@ button[data-suit]:hover {
     transition: transform 0.2s ease;
   }
 
-  /* 只移到照片時 */
   .tile-category-button > img:hover {
     transform: translateY(-4px) scale(1.08);
   }
 }
 
-/* 手機版 */
 @media (max-width: 700px) {
   .tile-category-button > .tile-category-label {
     min-height: 52px;
@@ -875,7 +731,6 @@ button[data-suit]:hover {
   }
 }
 
-/* ===== Shared pill buttons and tile layout refinements ===== */
 .button-33 {
   background-color: #c2fbd7;
   border-radius: 100px;
@@ -917,7 +772,6 @@ button[data-suit]:hover {
   transform: scale(1.05) rotate(-1deg);
 }
 
-/* 文字區改成 button-33 的外觀 */
 .tile-category-button > .tile-category-label {
   background-color: #c2fbd7;
   color: green;
@@ -949,7 +803,6 @@ button[data-suit]:hover {
     transform 250ms;
 }
 
-/* 滑鼠移到文字區 */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .tile-category-button > .tile-category-label:hover {
     background-color: #c2fbd7;
@@ -982,7 +835,6 @@ button[data-suit]:hover {
   text-decoration: none;
 }
 
-/* 牌種排列 */
 .tile-category-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -996,7 +848,6 @@ button[data-suit]:hover {
   align-items: start;
 }
 
-/* 每一組：圖片在上、文字在下 */
 .tile-category-grid .tile-category-button {
   display: flex;
   flex-direction: column;
@@ -1016,7 +867,6 @@ button[data-suit]:hover {
   box-shadow: none;
 }
 
-/* 圖片 */
 .tile-category-grid .tile-category-button > img {
   order: 0;
   position: static;
@@ -1030,7 +880,6 @@ button[data-suit]:hover {
   flex-shrink: 0;
 }
 
-/* 文字按鈕：保留 button-33 外觀 */
 .tile-category-grid .tile-category-button > .tile-category-label {
   order: 1;
   position: static;
@@ -1050,7 +899,6 @@ button[data-suit]:hover {
   flex-shrink: 0;
 }
 
-/* 手機版 */
 @media (max-width: 700px) {
   .tile-category-grid {
     gap: 32px 16px;
@@ -1067,18 +915,15 @@ button[data-suit]:hover {
   }
 }
 
-/* ===== Homepage full-width banner ===== */
 .layout > .home-main {
   padding: 0;
 }
 
-/* 圖片容器 */
 .home-main > .background-nav {
   width: 100%;
   margin: 0;
 }
 
-/* 圖片滿寬，取消圓角 */
 .home-main .background-image {
   display: block;
   width: 100%;
@@ -1087,7 +932,6 @@ button[data-suit]:hover {
   border-radius: 0;
 }
 
-/* 下方文字保留左右間距 */
 .home-main > h1,
 .home-main > p,
 .home-main > section {
@@ -1095,7 +939,6 @@ button[data-suit]:hover {
   margin-right: 24px;
 }
 
-/* ===== Phase 2: illustrated rules and winning-hand examples ===== */
 .lesson-example {
   margin: 16px 0 24px;
   padding: 16px;
@@ -1151,7 +994,6 @@ button[data-suit]:hover {
   }
 }
 
-/* Keep all four tiles visible in the Gong row on narrow phones. */
 @media (max-width: 380px) {
   #tile-patterns .pattern-row-gong img {
     width: 42px;
@@ -1159,7 +1001,6 @@ button[data-suit]:hover {
   }
 }
 
-/* ===== Phase 3A: practice quizzes ===== */
 .practice-invite {
   margin-top: 32px;
 }
@@ -1332,16 +1173,6 @@ button[data-suit]:hover {
   text-align: left;
 }
 
-.title-with-gif {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.title-with-gif h1 {
-  margin: 0;
-}
-
 .title-with-gif .mahjong-gif {
   width: 100px;
   height: auto;
@@ -1365,7 +1196,6 @@ button[data-suit]:hover {
   height: 37.5px;
   overflow: hidden;
   flex-shrink: 0;
-
 }
 
 .gif-crop img {
@@ -1376,19 +1206,6 @@ button[data-suit]:hover {
   left: -35px;
   top: -30px;
   margin: 0;
-
-}
-
-.history-photo {
-  float: left;
-  width: 200px;
-  margin: 0 20px 15px 0;
-}
-
-.history-photo img {
-  display: block;
-  width: 500px;
-  height: auto;
 }
 
 .after-photo {
@@ -1406,10 +1223,8 @@ button[data-suit]:hover {
   }
 
   .history-photo {
-    float: none;
     width: 100%;
     max-width: 250px;
-    margin: 0 0 16px;
   }
 
   .feedback-form {
@@ -1418,42 +1233,15 @@ button[data-suit]:hover {
   }
 }
 
-.history-intro {
-  display: block;
-  padding: 20px;
-}
-
-.history-photo {
-  float: left;
-  width: 250px;
-  max-width: 100%;
-  margin: 0 24px 16px 0;
-}
-
 .history-photo img {
-  display: block;
   position: static;
-  width: 100%;
   max-width: 100%;
-  height: auto;
   margin: 0;
 }
 
 .history-intro p {
   position: static;
   transform: none;
-  text-align: left;
-}
-
-.clear-float {
-  clear: both;
-}
-
-@media (max-width: 600px) {
-  .history-photo {
-    float: none;
-    margin: 0 0 16px;
-  }
 }
 
 .feedback-title {
@@ -1510,9 +1298,6 @@ button[data-suit]:hover {
 
 table {
   width: 100%;
-  border: none;
-  border-collapse: separate;
-  border-spacing: 0 8px;
 }
 
 table th,
@@ -1528,16 +1313,6 @@ table tr {
   border: none;
 }
 
-/* 每一列左右兩端的圓角 */
-table tr > :first-child {
-  border-radius: 10px 0 0 10px;
-}
-
-table tr > :last-child {
-  border-radius: 0 10px 10px 0;
-}
-
-/* 滑鼠移到整列時變綠色 */
 table tr:hover > th,
 table tr:hover > td {
   background-color: #316835;
@@ -1550,49 +1325,11 @@ table tr:hover > td {
   font-weight: bold;
 }
 
-/* 內容固定淺綠色 */
 table td {
   background-color: #bfd3bc;
   color: #222;
 }
 
-/* 表頭固定深綠色 */
-#history-table-header,
-#history-table-header > th {
-  background-color: #0a390e;
-  color: white;
-  font-weight: bold;
-}
-
-/* 無框線 */
-table {
-  border-collapse: separate;
-  border-spacing: 0;
-  border: none;
-}
-
-table tr,
-table th,
-table td {
-  border: none;
-}
-
-/* 每列左右圓角 */
-table tr > :first-child {
-  border-radius: 10px 0 0 10px;
-}
-
-table tr > :last-child {
-  border-radius: 0 10px 10px 0;
-}
-
-/* 內容固定淺綠色 */
-table td {
-  background-color: #bfd3bc;
-  color: #222;
-}
-
-/* 表頭固定深綠色 */
 #history-table-header,
 #history-table-header > th {
   background-color: #053909;
@@ -1600,7 +1337,6 @@ table td {
   font-weight: bold;
 }
 
-/* 無框線 */
 table {
   border-collapse: separate;
   border-spacing: 0;
@@ -1613,7 +1349,6 @@ table td {
   border: none;
 }
 
-/* 每列左右圓角 */
 table tr > :first-child {
   border-radius: 10px 0 0 10px;
 }
@@ -1629,8 +1364,6 @@ table tr > :last-child {
 }
 
 .photo-row img {
-  width: 45%;
-  height: auto;
   display: block;
 }
 
@@ -1640,7 +1373,6 @@ table tr > :last-child {
   text-align: left;
 }
 
-/* 移除原本的列表符號 */
 .photo-list li {
   list-style: none;
 }
@@ -1652,7 +1384,6 @@ table tr > :last-child {
   margin-top: 10px;
 }
 
-/* 在文字左邊加入三角形 */
 .photo-caption::before {
   content: "▲";
   font-size: 18px;
@@ -1660,7 +1391,6 @@ table tr > :last-child {
   text-align: center;
 }
 
-/* 看起來像超連結的按鈕 */
 .text-popup {
   display: inline;
   padding: 0;
@@ -1684,30 +1414,14 @@ table tr > :last-child {
   outline-offset: 3px;
 }
 
-/* 介紹視窗 */
 #wall-popup {
-  box-sizing: border-box;
-  width: 90%;
-  max-width: 550px;
-  max-height: 85vh;
-  overflow-y: auto;
-  margin: auto;
-  padding: 30px;
-
-  border: none;
-  border-radius: 10px;
   background: white;
-  color: #222;
-  line-height: 1.6;
 }
 
-/* 視窗後方的遮罩 */
 #wall-popup::backdrop {
   background: rgb(0 0 0 / 45%);
 }
 
-
-/* Popup 視窗 */
 #wall-popup {
   box-sizing: border-box;
   width: 92%;
@@ -1726,25 +1440,21 @@ table tr > :last-child {
   line-height: 1.7;
 }
 
-/* 背景遮罩 */
 #wall-popup::backdrop {
   background-color: rgb(0 0 0 / 60%);
 }
 
-/* 標題 */
 #wall-popup h2 {
   margin: 20px 0;
   color: #193e32;
   font-size: clamp(26px, 4vw, 40px);
 }
 
-/* 介紹文字 */
 #wall-popup p {
   color: #193e32;
   font-size: 18px;
 }
 
-/* 圖片完整顯示，避免超出 popup */
 #wall-popup .popup-image {
   display: block;
   float: none;
@@ -1758,7 +1468,6 @@ table tr > :last-child {
   border-radius: 10px;
 }
 
-/* 手機版 */
 @media (max-width: 600px) {
   #wall-popup {
     padding: 20px;
@@ -1769,7 +1478,6 @@ table tr > :last-child {
   }
 }
 
-/* 花牌：圖片在上、文字按鈕在下 */
 #bonus-tiles .tile-category-button {
   display: flex;
   flex-direction: column;
@@ -1789,7 +1497,6 @@ table tr > :last-child {
   cursor: pointer;
 }
 
-/* 花牌圖片 */
 #bonus-tiles .tile-category-button > img {
   display: block;
   position: static;
@@ -1802,7 +1509,6 @@ table tr > :last-child {
   margin: 0;
 }
 
-/* 下方綠色長按鈕 */
 #bonus-tiles .tile-category-label {
   display: flex;
   align-items: center;
@@ -1818,7 +1524,6 @@ table tr > :last-child {
   line-height: 1.4;
 }
 
-/* 外層保持不動，沿用圖片與文字各自的 hover */
 #bonus-tiles .tile-category-button:hover {
   background: transparent;
   box-shadow: none;
@@ -1831,8 +1536,6 @@ html {
 
 .back-to-top {
     position: fixed;
-    left: auto;
-    right: 92px;
     bottom: 25px;
 
     display: flex;
@@ -1896,12 +1599,11 @@ html {
 }
 
 .card-effects {
-  
+
   position: absolute;
   inset: 0;
   pointer-events: none;
 
-  /* 把光效放在牌面前方 */
   transform: translateZ(2px);
 
   background: linear-gradient(
@@ -1918,10 +1620,8 @@ html {
 
   opacity: 0;
   transition: opacity 0.2s ease;
-
 }
 
-/* 滑鼠移上去才顯示 */
 .card-scene:hover .card-effects {
   opacity: .35;
 }
@@ -1932,7 +1632,6 @@ html {
   inset: 0;
 }
 
-/* 跟著滑鼠移動的白色反光 */
 .card-shine {
   background: radial-gradient(
     circle at var(--mx) var(--my),
@@ -1945,7 +1644,6 @@ html {
   opacity: 0.65;
 }
 
-/* 彩虹閃卡光澤 */
 .card-rainbow {
   position: absolute;
   inset: 0;
@@ -1967,7 +1665,6 @@ html {
   opacity: 0.55;
 }
 
-/* 獨立前景：讓中字浮在牌面前方 */
 .card-front {
   position: absolute;
   inset: 0;
@@ -1980,7 +1677,6 @@ html {
   user-select: none;
 }
 
-/* Rules 頁的兩張示意圖 */
 .photo-row img {
   width: 100%;
   max-width: 280px;
@@ -1993,7 +1689,6 @@ html {
   min-width: 0;
 }
 
-/* 手機改成上下排列，圖片比較清楚 */
 @media (max-width: 600px) {
   .photo-row {
     flex-direction: column;
@@ -2001,14 +1696,12 @@ html {
   }
 }
 
-/* 寬表格在自己的區域內左右捲動 */
 .table-scroll {
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
 }
 
-/* 四張牌在窄手機上縮小，保持同一排 */
 @media (max-width: 480px) {
   #tile-patterns .pattern-row {
     gap: 6px;
@@ -2061,7 +1754,6 @@ html {
   font-size: 0.85rem;
 }
 
-/* 手機改成上下排列 */
 @media (max-width: 768px) {
   .site-footer {
     grid-column: 1 / -1;
@@ -2084,18 +1776,15 @@ html {
   cursor: default;
 }
 
-
 .home-page .back-to-top {
   left: auto;
   right: 25px;
 }
 
-
 .back-to-top {
   left: auto;
   right: 92px;
 }
-
 
 body:not(:has(chat-bubble-snippet)) .back-to-top {
   right: 25px;
