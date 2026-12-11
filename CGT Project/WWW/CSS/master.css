@@ -200,10 +200,6 @@ header li:hover {
   transition: transform 0.3s ease;
 }
 
-<<<<<<< HEAD
-/* Homepage image and important-word highlights */
-=======
->>>>>>> 7c463bd8b78a26b31aba790e78c803b78cf05dba
 .background-image {
   display: block;
   width: min(100%, 1000px);
@@ -290,11 +286,7 @@ body.popup-open {
   cursor: pointer;
 }
 
-<<<<<<< HEAD
-#suit-popup .close-popup:hover, 
-=======
 #suit-popup .close-popup:hover,
->>>>>>> 7c463bd8b78a26b31aba790e78c803b78cf05dba
 #wall-popup .wall-popup-close:hover {
   background-color: #193d32;
   color: #ffffff;
@@ -644,92 +636,6 @@ button[data-suit]:hover {
   line-height: 1.8;
 }
 
-<<<<<<< HEAD
-.tile-category-grid .tile-category-card {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-
-  min-width: 1vh;
-  margin: 0;
-  padding: 0;
-
-  border: 2px solid #4ea254;
-  border-radius: 16px;
-
-  overflow: hidden;
-
-  background: #f5f3eb;
-  color: #438755;
-
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.tile-category-card > img {
-  display: block;
-  align-self: center;
-
-  width: 120px;
-  height: 150px;
-
-  margin: 26px 0;
-
-  object-fit: cover;
-  object-position: center;
-
-  mix-blend-mode: multiply;
-}
-
-.tile-category-card .tile-category-name {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  box-sizing: border-box;
-  min-height: 72px;
-  padding: 16px 10px;
-
-  background: #5fa869;
-
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
-  text-align: center;
-}
-
-.tile-category-grid .tile-category-card:focus-visible {
-  outline: 3px solid #a54135;
-  outline-offset: 5px;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tile-category-grid .tile-category-card {
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-  }
-
-  .tile-category-grid .tile-category-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 22px rgb(0 0 0 / 15%);
-  }
-}
-
-@media (max-width: 700px) {
-  .tile-category-card > img {
-    width: 96px;
-    height: 120px;
-    margin: 20px 0;
-  }
-
-  .tile-category-card .tile-category-name {
-    font-size: 16px;
-  }
-}
-
-=======
->>>>>>> 7c463bd8b78a26b31aba790e78c803b78cf05dba
 .tile-category-grid .tile-category-button {
   font-family: inherit;
   color: #111;
